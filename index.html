@@ -13,10 +13,10 @@ code{background:#222;padding:2px 6px;border-radius:6px;word-break:break-all}
 </head>
 <body>
 <main>
-<h1>アプリを開いています…</h1>
+<h1>チャットを開いています…</h1>
 <p id="msg">まもなく移動します。</p>
-<p>移動先: <code id="target">hatch://</code></p>
-<a class="btn" id="open" href="hatch://">アプリを開く</a>
+<p>移動先: <code id="target">https://muse.ai/</code></p>
+<a class="btn" id="open" href="https://muse.ai/">チャットを開く</a>
 </main>
 <script>
 (function(){
@@ -28,8 +28,8 @@ code{background:#222;padding:2px 6px;border-radius:6px;word-break:break-all}
     id = hp.get('chat') || hp.get('thread') || hp.get('id') || hp.get('uuid') || h;
   }
   var re = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$/;
-  var target = 'hatch://';
-  if (re.test(id)) { target = 'hatch://chat/' + id.toLowerCase(); }
+  var target = 'https://muse.ai/';
+  if (re.test(id)) { target = 'https://muse.ai/thread/' + id.toLowerCase(); }
   else { document.getElementById('msg').textContent = 'チャットが指定されていないため、0.6秒後にデフォルト宛先へ移動します。'; }
   document.getElementById('target').textContent = target;
   document.getElementById('open').href = target;
