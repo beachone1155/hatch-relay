@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チャットを開いています…</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#111;color:#eee;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
+main{text-align:center;padding:24px;max-width:480px}
+a.btn{display:inline-block;margin-top:16px;padding:14px 28px;background:#2dd4bf;color:#04211d;border-radius:12px;text-decoration:none;font-weight:700}
+code{background:#222;padding:2px 6px;border-radius:6px;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1>アプリを開いています…</h1>
+<p id="msg">まもなく移動します。</p>
+<p>移動先: <code id="target">hatch://</code></p>
+<a class="btn" id="open" href="hatch://">アプリを開く</a>
+</main>
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  var id = params.get('chat') || params.get('thread') || params.get('id') || params.get('uuid') || '';
+  if (!id && location.hash.length > 1) {
+    var h = location.hash.slice(1);
+    var hp = new URLSearchParams(h);
+    id = hp.get('chat') || hp.get('thread') || hp.get('id') || hp.get('uuid') || h;
+  }
+  var re = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$/;
+  var target = 'hatch://';
+  if (re.test(id)) { target = 'hatch://thread/' + id.toLowerCase(); }
+  else { document.getElementById('msg').textContent = 'チャットが指定されていないため、0.6秒後にデフォルト宛先へ移動します。'; }
+  document.getElementById('target').textContent = target;
+  document.getElementById('open').href = target;
+  setTimeout(function(){ location.href = target; }, 600);
+})();
+</script>
+</body>
+</html>
