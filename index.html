@@ -29,7 +29,7 @@ code{background:#222;padding:2px 6px;border-radius:6px;word-break:break-all}
   }
   var re = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$/;
   var target = 'hatch://';
-  if (re.test(id)) { target = 'hatch://thread/' + id.toLowerCase(); }
+  if (re.test(id)) { target = 'hatch://chat/' + id.toLowerCase(); }
   else { document.getElementById('msg').textContent = 'チャットが指定されていないため、0.6秒後にデフォルト宛先へ移動します。'; }
   document.getElementById('target').textContent = target;
   document.getElementById('open').href = target;
